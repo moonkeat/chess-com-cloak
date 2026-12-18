@@ -1,0 +1,302 @@
+/*
+ * Chess.com Hide Name & Rank
+ * Applied via root <html> classes from content.js at document_start to avoid flicker.
+ */
+
+/* ==========================================================================
+   1. HIDE PLAYER NAMES (All Players)
+   ========================================================================== */
+
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .user-username-component,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .cc-user-username-component,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) [class*="cc-user-username"],
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) [data-user-block-part="username"],
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .user-username-link,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .user-tagline-username,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) [data-test-element="user-tagline-username"],
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) [data-test-element*="username"],
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) [data-cy="user-tagline-username"],
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) [data-cy*="username"],
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .cc-user-username-white,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .cc-user-username-black,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .player-row-username,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .game-over-player-username,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) [class*="game-over-player-username"],
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) [class*="username"]:not(input):not(textarea):not(label):not(form *),
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) [class*="user-name"]:not(input):not(textarea):not(label):not(form *),
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .home-user-info,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .chat-message-component a[href*="/member/"],
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .cc-cloak-masked-name {
+  display: none !important;
+}
+
+/* Prevent hover profile popups from revealing name */
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .user-popover-component,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) [class*="user-popover"],
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .game-start-message-component,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .game-over-message-component,
+html.cc-cloak-enabled.cc-cloak-hide-name:not(.cc-cloak-opponent-only) .live-game-start-component {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. HIDE RANKS, RATINGS & TITLES (All Players)
+   ========================================================================== */
+
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .user-tagline-rating,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .cc-user-rating-component,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="cc-user-rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [data-user-block-part="rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [data-user-block-part="title"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [data-test-element="user-tagline-rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [data-test-element*="rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [data-cy="user-tagline-rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [data-cy*="rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .cc-user-rating-white,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .cc-user-rating-black,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .user-rating,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .player-rating,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .stat-rating,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="stat-rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="stats-rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="rating-value"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="user-rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="player-rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) a[href*="/stats"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) a[href*="/stats"] [class*="value"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) a[href*="/stats"] [class*="score"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="home"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="archived-games"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="stats"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .rating-score-rating,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .rating-score-change,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .rating-change-component,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .rating-delta,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="rating-change"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .game-over-rating-component,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="game-over-player-rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .leaderboard-row-rating,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .user-chess-title-component,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .cc-user-title-component,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="cc-user-title"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="chess-title"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="user-title"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .user-tagline-title,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [data-test-element="user-tagline-title"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .cc-cloak-masked-rank {
+  display: none !important;
+}
+
+/* Hide system chat messages and profile popovers that reveal rating */
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .user-popover-component,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) [class*="user-popover"],
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .game-start-message-component,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .game-over-message-component,
+html.cc-cloak-enabled.cc-cloak-hide-rank:not(.cc-cloak-opponent-only) .live-game-start-component {
+  display: none !important;
+}
+
+/* ==========================================================================
+   3. HIDE AVATARS, FLAGS & FLAIR (Optional Extras - All Players)
+   ========================================================================== */
+
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) .user-avatar-component,
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) .cc-avatar-component,
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) .player-avatar-component,
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) [data-user-block-part="avatar"],
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) [data-user-block-part="flag"],
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) [data-user-block-part="country"],
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) [data-user-block-part="flair"],
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) .country-flags-component,
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) .cc-flag-component,
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) .user-tagline-flair,
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) .flair-component,
+html.cc-cloak-enabled.cc-cloak-hide-extras:not(.cc-cloak-opponent-only) .cc-flair-component {
+  display: none !important;
+}
+
+/* ==========================================================================
+   4. OPPONENT-ONLY MODE (Scoped to top player on the board)
+   ========================================================================== */
+
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name #board-layout-player-top .user-username-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name #board-layout-player-top .cc-user-username-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name #board-layout-player-top [class*="cc-user-username"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name #board-layout-player-top [data-user-block-part="username"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name #board-layout-player-top .user-username-link,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name #board-layout-player-top .user-tagline-username,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name #board-layout-player-top [data-test-element="user-tagline-username"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name #board-layout-player-top [data-cy="user-tagline-username"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .player-top .user-username-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .player-top .cc-user-username-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .player-top [class*="cc-user-username"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .player-top [data-user-block-part="username"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .player-top .user-username-link,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .player-top .user-tagline-username,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .player-top [data-test-element="user-tagline-username"] {
+  display: none !important;
+}
+
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top .user-tagline-rating,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top .cc-user-rating-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top [class*="cc-user-rating"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top [data-user-block-part="rating"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top [data-user-block-part="title"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top [data-test-element="user-tagline-rating"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top [data-cy="user-tagline-rating"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top .user-rating,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top .player-rating,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top .user-chess-title-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top .cc-user-title-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top [class*="cc-user-title"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top .user-tagline-title,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top [data-test-element="user-tagline-title"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .player-top .user-tagline-rating,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .player-top .cc-user-rating-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .player-top [class*="cc-user-rating"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .player-top [data-user-block-part="rating"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .player-top [data-user-block-part="title"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .player-top [data-test-element="user-tagline-rating"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .player-top .user-chess-title-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .player-top .cc-user-title-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .player-top [class*="cc-user-title"] {
+  display: none !important;
+}
+
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras #board-layout-player-top .user-avatar-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras #board-layout-player-top .cc-avatar-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras #board-layout-player-top [data-user-block-part="avatar"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras #board-layout-player-top [data-user-block-part="flag"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras #board-layout-player-top [data-user-block-part="country"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras #board-layout-player-top [data-user-block-part="flair"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras #board-layout-player-top .country-flags-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras #board-layout-player-top .cc-flag-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras #board-layout-player-top .flair-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras #board-layout-player-top .cc-flair-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras .player-top .user-avatar-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras .player-top .cc-avatar-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras .player-top [data-user-block-part="avatar"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras .player-top [data-user-block-part="flag"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras .player-top [data-user-block-part="country"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras .player-top [data-user-block-part="flair"],
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras .player-top .country-flags-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-extras .player-top .cc-flag-component {
+  display: none !important;
+}
+
+/* Block opponent avatar hover/click from triggering profile popup in Opponent-Only mode */
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name #board-layout-player-top .user-avatar-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name #board-layout-player-top .cc-avatar-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .player-top .user-avatar-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top .user-avatar-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank #board-layout-player-top .cc-avatar-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .player-top .user-avatar-component {
+  pointer-events: none !important;
+}
+
+/* Also hide system chat messages in Opponent-Only mode since they show opponent info */
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .game-start-message-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .game-over-message-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-name .live-game-start-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .game-start-message-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .game-over-message-component,
+html.cc-cloak-enabled.cc-cloak-opponent-only.cc-cloak-hide-rank .live-game-start-component {
+  display: none !important;
+}
+
+/* ==========================================================================
+   5. ANTI-TILT POST-GAME MODE (Hide deltas, streaks & soften loss banner)
+   ========================================================================== */
+
+html.cc-cloak-enabled.cc-cloak-anti-tilt .rating-score-component,
+html.cc-cloak-enabled.cc-cloak-anti-tilt .rating-score-rating,
+html.cc-cloak-enabled.cc-cloak-anti-tilt .rating-score-change,
+html.cc-cloak-enabled.cc-cloak-anti-tilt .rating-change-component,
+html.cc-cloak-enabled.cc-cloak-anti-tilt .rating-delta,
+html.cc-cloak-enabled.cc-cloak-anti-tilt [class*="rating-change"],
+html.cc-cloak-enabled.cc-cloak-anti-tilt [class*="rating-delta"],
+html.cc-cloak-enabled.cc-cloak-anti-tilt .game-over-rating-component,
+html.cc-cloak-enabled.cc-cloak-anti-tilt [class*="game-over-player-rating"],
+html.cc-cloak-enabled.cc-cloak-anti-tilt [class*="game-over"] [class*="streak"],
+html.cc-cloak-enabled.cc-cloak-anti-tilt [class*="game-over"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-anti-tilt [class*="modal-game-over"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-anti-tilt [class*="modal-game-over"] [class*="streak"] {
+  display: none !important;
+}
+
+/* Neutralize harsh red loss headers in Game Over modal */
+html.cc-cloak-enabled.cc-cloak-anti-tilt .game-over-header-loss,
+html.cc-cloak-enabled.cc-cloak-anti-tilt .board-modal-header-loss,
+html.cc-cloak-enabled.cc-cloak-anti-tilt [class*="game-over-header"][class*="loss"],
+html.cc-cloak-enabled.cc-cloak-anti-tilt [class*="header-loss"] {
+  background-color: #2c2b29 !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #f3f3f2 !important;
+}
+
+/* ==========================================================================
+   6. HIDE GAME CHAT & REACTIONS
+   ========================================================================== */
+
+html.cc-cloak-enabled.cc-cloak-hide-chat .chat-room-component,
+html.cc-cloak-enabled.cc-cloak-hide-chat .chat-room-chat,
+html.cc-cloak-enabled.cc-cloak-hide-chat .chat-messages-component,
+html.cc-cloak-enabled.cc-cloak-hide-chat .chat-input-component,
+html.cc-cloak-enabled.cc-cloak-hide-chat .live-game-chat,
+html.cc-cloak-enabled.cc-cloak-hide-chat [data-cy="chat-room"],
+html.cc-cloak-enabled.cc-cloak-hide-chat [class*="chat-room"],
+html.cc-cloak-enabled.cc-cloak-hide-chat [class*="chat-message-list"],
+html.cc-cloak-enabled.cc-cloak-hide-chat .chat-reactions-component,
+html.cc-cloak-enabled.cc-cloak-hide-chat [class*="reaction-picker"],
+html.cc-cloak-enabled.cc-cloak-hide-chat [class*="quick-chat"],
+html.cc-cloak-enabled.cc-cloak-hide-chat [class*="cheer-"] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   7. ZEN MODE ON /home AND /stats (Hide rating graphs, W/D/L bars & cards)
+   ========================================================================== */
+
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="home"] a[href*="/stats"]:not(nav *):not([role="navigation"] *),
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="home"] [class*="home-stats"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="home"] [class*="stats-section"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="home"] [class*="stat-section"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="home"] [class*="rating-graph"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="home"] [class*="stats-chart"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="home"] [class*="win-loss"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="home"] [class*="wdl"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="home"] .cc-cloak-zen-hide,
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="stats"] [class*="rating-graph"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="stats"] [class*="stats-chart"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="stats"] [class*="rating-chart"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="stats"] [class*="rating-overview"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="stats"] [class*="stats-overview"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="stats"] [class*="win-loss"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="stats"] [class*="wdl"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="stats"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="stats"] .cc-cloak-zen-hide {
+  display: none !important;
+}
+
+/* ==========================================================================
+   8. HIDE PUZZLE RATINGS & DELTAS ON /puzzles
+   ========================================================================== */
+
+html.cc-cloak-enabled.cc-cloak-hide-rank[data-cc-route="puzzles"] .puzzle-dashboard-rating,
+html.cc-cloak-enabled.cc-cloak-hide-rank[data-cc-route="puzzles"] .post-puzzle-rating,
+html.cc-cloak-enabled.cc-cloak-hide-rank[data-cc-route="puzzles"] [class*="puzzle-rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank[data-cc-route="puzzles"] [class*="rating-component"],
+html.cc-cloak-enabled.cc-cloak-hide-rank[data-cc-route="puzzles"] [class*="rated-sidebar"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank[data-cc-route="puzzles"] [class*="sidebar"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-hide-rank[data-cc-route="puzzles"] .cc-cloak-puzzle-rank,
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="puzzles"] .puzzle-dashboard-rating,
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="puzzles"] .post-puzzle-rating,
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="puzzles"] [class*="puzzle-rating"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="puzzles"] [class*="rating-component"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="puzzles"] [class*="rated-sidebar"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="puzzles"] [class*="sidebar"] [class*="rating"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="puzzles"] [class*="rating-graph"],
+html.cc-cloak-enabled.cc-cloak-zen-stats[data-cc-route="puzzles"] .cc-cloak-puzzle-rank {
+  display: none !important;
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess.com Hide Name &amp; Rank</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </span>
+        <div>
+          <h1>Chess.com Cloak</h1>
+          <p class="subtitle">Rating-free focus mode</p>
+        </div>
+      </div>
+      <label class="switch" aria-label="Enable extension">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="goal-card" aria-label="Daily practice routine">
+      <div class="goal-header">
+        <span class="goal-title">Daily Practice Routine</span>
+        <span id="routineStage" class="routine-badge">Step 1: Warm-Up</span>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-row">
+          <span class="routine-label">1. Warm-Up Puzzles</span>
+          <div class="routine-right">
+            <span id="puzzleCountText" class="goal-count">0 / 5</span>
+            <div class="goal-stepper">
+              <button id="puzzleDecBtn" class="stepper-btn" type="button" title="Decrease puzzle goal">-</button>
+              <button id="puzzleIncBtn" class="stepper-btn" type="button" title="Increase puzzle goal">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="goal-track"><div id="puzzleFill" class="goal-fill"></div></div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-row">
+          <span class="routine-label">2. Human Games</span>
+          <div class="routine-right">
+            <span id="goalCountText" class="goal-count">0 / 3</span>
+            <div class="goal-stepper">
+              <button id="goalDecBtn" class="stepper-btn" type="button" title="Decrease game goal">-</button>
+              <button id="goalIncBtn" class="stepper-btn" type="button" title="Increase game goal">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="goal-track"><div id="goalFill" class="goal-fill"></div></div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-row">
+          <span class="routine-label">3. Games Reviewed</span>
+          <div class="routine-right">
+            <span id="reviewCountText" class="goal-count">0 / 1</span>
+            <div class="goal-stepper">
+              <button id="reviewDecBtn" class="stepper-btn" type="button" title="Decrease review goal">-</button>
+              <button id="reviewIncBtn" class="stepper-btn" type="button" title="Increase review goal">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="goal-track"><div id="reviewFill" class="goal-fill"></div></div>
+      </div>
+
+      <p id="goalHint" class="goal-hint">Start with 5 quick puzzles to warm up your eyes.</p>
+    </section>
+
+    <main id="controls" class="controls">
+      <label class="row" for="hideName">
+        <div class="row-text">
+          <span class="row-title">Hide Player Names</span>
+          <span class="row-desc">Masks usernames, popups &amp; tab titles</span>
+        </div>
+        <span class="switch small">
+          <input type="checkbox" id="hideName" />
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="row" for="hideRank">
+        <div class="row-text">
+          <span class="row-title">Hide Ranks &amp; Titles</span>
+          <span class="row-desc">Hides game &amp; puzzle ratings, GM/IM titles</span>
+        </div>
+        <span class="switch small">
+          <input type="checkbox" id="hideRank" />
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="row" for="antiTilt">
+        <div class="row-text">
+          <span class="row-title">Anti-Tilt Post-Game</span>
+          <span class="row-desc">Hides +/- deltas, streaks &amp; red banners</span>
+        </div>
+        <span class="switch small">
+          <input type="checkbox" id="antiTilt" />
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="row" for="zenStats">
+        <div class="row-text">
+          <span class="row-title">Zen /home, /stats &amp; /puzzles</span>
+          <span class="row-desc">Hides rating graphs, W/D/L &amp; stat cards</span>
+        </div>
+        <span class="switch small">
+          <input type="checkbox" id="zenStats" />
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="row" for="hideChat">
+        <div class="row-text">
+          <span class="row-title">Hide Chat &amp; Reactions</span>
+          <span class="row-desc">Removes in-game chat &amp; emotes</span>
+        </div>
+        <span class="switch small">
+          <input type="checkbox" id="hideChat" />
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="row" for="hideExtras">
+        <div class="row-text">
+          <span class="row-title">Hide Avatars &amp; Flags</span>
+          <span class="row-desc">Removes profile pictures, flags &amp; flair</span>
+        </div>
+        <span class="switch small">
+          <input type="checkbox" id="hideExtras" />
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <div class="divider"></div>
+
+      <label class="row" for="opponentOnly">
+        <div class="row-text">
+          <span class="row-title">Opponent Only</span>
+          <span class="row-desc">Only hide the top player on the board</span>
+        </div>
+        <span class="switch small">
+          <input type="checkbox" id="opponentOnly" />
+          <span class="slider"></span>
+        </span>
+      </label>
+    </main>
+
+    <footer class="footer">
+      <span id="status" class="status">Active on chess.com</span>
+      <button id="resetBtn" class="reset-btn" type="button">Reset</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
